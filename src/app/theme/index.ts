@@ -16,13 +16,13 @@ const theme = createTheme({
             primary: '#0F172A',
             secondary: '#64748B'
         },
-            Success: {
+            success: {
             main: '#16A34A',
         },
-        Warning: {
+        warning: {
             main: '#D97706',
         }, 
-        Error: {
+        error: {
             main: '#DC2626',
         }
     },
