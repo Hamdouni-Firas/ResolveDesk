@@ -1,6 +1,5 @@
 import React from "react";
 import MuiDrawer from '@mui/material/Drawer';
-import List from '@mui/material/List';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
@@ -16,7 +15,6 @@ interface AppLayoutProps {
   children?: React.ReactNode;
 }
 
-const drawerWidth = 240;
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
   transition: theme.transitions.create('width', {
@@ -95,10 +93,8 @@ const AppLayout = ({ children }:AppLayoutProps) => {
           </IconButton>
         </DrawerHeader>
         <Divider />
-        <List>
               <Sidebar list={items} open={open} />
 
-        </List> 
       </Drawer>
 
       <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>

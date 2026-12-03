@@ -3,10 +3,11 @@ import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import type { SidebarProps } from './type';
+import { List } from '@mui/material';
 
 const Sidebar = ({ list, open }: SidebarProps) => {
   return (
-    <>
+    <List>
       {list.map((item) => {
         const { label, path, icon } = item;
 
@@ -62,7 +63,7 @@ const Sidebar = ({ list, open }: SidebarProps) => {
           </ListItem>
         );
       })}
-    </>
+    </List>
   );
 };
 

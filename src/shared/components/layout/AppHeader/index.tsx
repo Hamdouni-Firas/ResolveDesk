@@ -2,7 +2,7 @@ import { IconButton, Toolbar, Typography } from "@mui/material";
 import MuiAppBar from '@mui/material/AppBar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from "@mui/material/styles";
-import type { AppBarProps } from "./type";
+import type { AppHeaderProps } from "./type";
 
 
 
@@ -10,7 +10,7 @@ const drawerWidth = 240;
 
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== 'open',
-})<AppBarProps>(({ theme}) => ({
+})<AppHeaderProps>(({ theme}) => ({
   zIndex: theme.zIndex.drawer + 1,
   transition: theme.transitions.create(['width', 'margin'], {
     easing: theme.transitions.easing.sharp,
@@ -30,7 +30,7 @@ const AppBar = styled(MuiAppBar, {
     },
   ],
 }));
-const AppHeader = ({open, handleDrawerOpen}:AppBarProps) => {    
+const AppHeader = ({open, handleDrawerOpen}:AppHeaderProps) => {    
     return (<>     
       <AppBar position="fixed" open={open}>
            <Toolbar>

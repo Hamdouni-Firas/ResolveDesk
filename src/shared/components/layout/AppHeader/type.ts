@@ -1,4 +1,4 @@
-export interface AppBarProps  {
+export interface AppHeaderProps  {
  open: boolean;
  handleDrawerOpen?: () => void;
 }
