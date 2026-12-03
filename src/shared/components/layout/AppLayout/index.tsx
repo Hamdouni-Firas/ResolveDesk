@@ -15,6 +15,7 @@ interface AppLayoutProps {
   children?: React.ReactNode;
 }
 
+const drawerWidth = 240;
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
   transition: theme.transitions.create('width', {
@@ -85,7 +86,7 @@ const AppLayout = ({ children }:AppLayoutProps) => {
     }
   return (
     <Box sx={{ display: "flex", minHeight: "100vh" }}>
-        <AppHeader open={open} handleDrawerOpen={handleDrawerOpen} />
+        <AppHeader open={open} handleDrawerOpen={handleDrawerOpen} drawerWidth={drawerWidth} />
        <Drawer variant="permanent" open={open}>
         <DrawerHeader>
           <IconButton aria-label="close drawer" onClick={handleDrawerClose}>

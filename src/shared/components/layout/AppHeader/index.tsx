@@ -5,9 +5,7 @@ import { styled } from "@mui/material/styles";
 import type { AppHeaderProps } from "./type";
 
 
-
-const drawerWidth = 240;
-
+const AppHeader = ({open, handleDrawerOpen, drawerWidth}:AppHeaderProps) => {    
 const AppBar = styled(MuiAppBar, {
   shouldForwardProp: (prop) => prop !== 'open',
 })<AppHeaderProps>(({ theme}) => ({
@@ -30,8 +28,8 @@ const AppBar = styled(MuiAppBar, {
     },
   ],
 }));
-const AppHeader = ({open, handleDrawerOpen}:AppHeaderProps) => {    
-    return (<>     
+
+return (<>     
       <AppBar position="fixed" open={open}>
            <Toolbar>
           <IconButton
