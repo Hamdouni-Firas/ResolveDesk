@@ -96,12 +96,9 @@ const AppLayout = ({ children }:AppLayoutProps) => {
         </DrawerHeader>
         <Divider />
         <List>
-          {
-            items.map((item) => (
-              <Sidebar key={item.id} label={item.label} path={item.path} icon={item.icon} open={open} />
-            ))  
-          } 
-        </List>
+              <Sidebar list={items} open={open} />
+
+        </List> 
       </Drawer>
 
       <Box component="main" sx={{ flexGrow: 1, minWidth: 0, p: 3 }}>

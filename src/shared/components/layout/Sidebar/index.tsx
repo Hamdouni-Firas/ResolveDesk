@@ -4,15 +4,20 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import type { SidebarProps } from './type';
 
-const Sidebar = ({ label, path, icon, open }: SidebarProps) => {
+const Sidebar = ({ list, open }: SidebarProps) => {
   return (
-            <ListItem key={label}  disablePadding >
-              <ListItemButton 
+    <>
+      {list.map((item) => {
+        const { label, path, icon } = item;
+
+        return (
+          <ListItem key={item.id} disablePadding>
+            <ListItemButton
               component="a"
               href={path}
                 sx={[
                   {
-                    minHeight: 48,
+                    minHeight: 48,  
                     px: 2.5,
                   },
                   open
@@ -38,8 +43,7 @@ const Sidebar = ({ label, path, icon, open }: SidebarProps) => {
                           mr: 'auto',
                         },
                   ]}
-                  
-                >                
+                >
                   {icon}
                 </ListItemIcon>
                 <ListItemText
@@ -54,8 +58,11 @@ const Sidebar = ({ label, path, icon, open }: SidebarProps) => {
                         },
                   ]}
                 />
-              </ListItemButton>
-            </ListItem>
+            </ListItemButton>
+          </ListItem>
+        );
+      })}
+    </>
   );
 };
 

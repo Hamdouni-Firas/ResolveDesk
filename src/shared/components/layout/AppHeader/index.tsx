@@ -1,15 +1,10 @@
 import { IconButton, Toolbar, Typography } from "@mui/material";
-import type { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
-
 import MuiAppBar from '@mui/material/AppBar';
 import MenuIcon from '@mui/icons-material/Menu';
 import { styled } from "@mui/material/styles";
+import type { AppBarProps } from "./type";
 
 
-interface AppBarProps extends MuiAppBarProps {
-  open: boolean;
- handleDrawerOpen?: () => void;
-}
 
 const drawerWidth = 240;
 
