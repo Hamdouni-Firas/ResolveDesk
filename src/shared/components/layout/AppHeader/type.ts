@@ -1,5 +1,9 @@
-export interface AppHeaderProps  {
- open: boolean;
- handleDrawerOpen?: () => void;
-    drawerWidth?: number;
-}
+
+export type AppBarProps = {
+  open: boolean;
+  drawerWidth?: number;
+};
+
+export type AppHeaderProps =  AppBarProps  & {
+  handleDrawerOpen: () => void;
+};  
