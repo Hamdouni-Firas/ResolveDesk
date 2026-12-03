@@ -1,28 +1,21 @@
 import React from "react";
-import type { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
-import MuiAppBar from '@mui/material/AppBar';
 import MuiDrawer from '@mui/material/Drawer';
-import Toolbar from '@mui/material/Toolbar';
 import List from '@mui/material/List';
-import Typography from '@mui/material/Typography';
 import Divider from '@mui/material/Divider';
 import IconButton from '@mui/material/IconButton';
-import MenuIcon from '@mui/icons-material/Menu';
 import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import { styled, useTheme, type Theme } from "@mui/material/styles";
 import { Box } from "@mui/material";
 import type { CSSObject } from "@emotion/react"; 
 import Sidebar from "../Sidebar";
+import AppHeader from "../AppHeader";
+import { ConfirmationNumber } from "@mui/icons-material";
 
-interface Props {
+interface AppLayoutProps {
   children?: React.ReactNode;
 }
-interface AppBarProps extends MuiAppBarProps {
-  open?: boolean;
-  handleDrawerOpen?: () => void;
-  handleDrawerClose?: () => void;
-}
+
 const drawerWidth = 240;
 const openedMixin = (theme: Theme): CSSObject => ({
   width: drawerWidth,
@@ -54,28 +47,6 @@ const DrawerHeader = styled('div')(({ theme }) => ({
   ...theme.mixins.toolbar,
 }));
 
-const AppBar = styled(MuiAppBar, {
-  shouldForwardProp: (prop) => prop !== 'open',
-})<AppBarProps>(({ theme }) => ({
-  zIndex: theme.zIndex.drawer + 1,
-  transition: theme.transitions.create(['width', 'margin'], {
-    easing: theme.transitions.easing.sharp,
-    duration: theme.transitions.duration.leavingScreen,
-  }),
-  variants: [
-    {
-      props: ({ open }) => open,
-      style: {
-        marginLeft: drawerWidth,
-        width: `calc(100% - ${drawerWidth}px)`,
-        transition: theme.transitions.create(['width', 'margin'], {
-          easing: theme.transitions.easing.sharp,
-          duration: theme.transitions.duration.enteringScreen,
-        }),
-      },
-    },
-  ],
-}));
 const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' })(
   ({ theme }) => ({
     width: drawerWidth,
@@ -101,7 +72,11 @@ const Drawer = styled(MuiDrawer, { shouldForwardProp: (prop) => prop !== 'open' 
   }),
 );
 
-const AppLayout: React.FC<Props> = ({ children }) => {
+const items = [
+  { label: 'Tickets', path: '/tickets', icon: <ConfirmationNumber />, id: 'tickets' },
+];
+
+const AppLayout = ({ children }:AppLayoutProps) => {
     const theme = useTheme();    
     const [open, setOpen] = React.useState(false);
     const handleDrawerOpen = () => {
@@ -112,27 +87,7 @@ const AppLayout: React.FC<Props> = ({ children }) => {
     }
   return (
     <Box sx={{ display: "flex", minHeight: "100vh" }}>
-      <AppBar position="fixed" open={open} handleDrawerOpen={handleDrawerOpen} handleDrawerClose={handleDrawerClose}>
-           <Toolbar>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            onClick={handleDrawerOpen}
-            edge="start"
-            sx={[
-              {
-                marginRight: 5,
-              },
-              open && { display: 'none' },
-            ]}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography variant="h6" noWrap component="div">
-            ResolveDesk
-          </Typography>
-        </Toolbar>
-      </AppBar>
+        <AppHeader open={open} handleDrawerOpen={handleDrawerOpen} />
        <Drawer variant="permanent" open={open}>
         <DrawerHeader>
           <IconButton aria-label="close drawer" onClick={handleDrawerClose}>
@@ -141,7 +96,11 @@ const AppLayout: React.FC<Props> = ({ children }) => {
         </DrawerHeader>
         <Divider />
         <List>
-            <Sidebar />
+          {
+            items.map((item) => (
+              <Sidebar key={item.id} label={item.label} path={item.path} icon={item.icon} open={open} />
+            ))  
+          } 
         </List>
       </Drawer>
 
